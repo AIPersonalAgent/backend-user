@@ -1,0 +1,5 @@
+server:
+  port: 7001   # HTTP 端口
+
+grpc:
+  port: 8001   # gRPC 端口

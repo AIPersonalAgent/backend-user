@@ -1,0 +1,30 @@
+syntax = "proto3"; // 必须是 proto3，它有标准的 JSON 映射
+
+package com.aipoweredbot.api;
+
+// 必须导入 Any
+import "google/protobuf/any.proto";
+
+option java_package = "com.aipoweredbot.api";
+option java_outer_classname = "CommonProtocol";
+
+
+// 响应的状态码枚举
+enum ApiCode {
+  SUCCESS = 0;                      // 成功
+
+  USER_NOT_EXISTS = 100;            // 用户不存在
+  USER_OR_PASS_ERROR = 101;         // 用户名或密码错误
+
+}
+
+
+// 通用的 API 响应结构
+message ApiResponse {
+  // 业务响应状态码
+  ApiCode code = 1;
+  // 状态描述信息
+  string message = 2;
+  // 核心数据，可以是任何类型
+  google.protobuf.Any data = 3;
+}
